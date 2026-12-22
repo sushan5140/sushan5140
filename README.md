@@ -4,7 +4,7 @@
 
 ### AI / Computer Science · Research Engineering · Full-Stack Systems
 
-**Trustworthy AI · retrieval · physiological ML · language technology · weirdly useful experiments**
+**Scientific computing · applied mathematics · trustworthy AI · language technology · weirdly useful experiments**
 
 `Python` · `TypeScript` · `Next.js` · `Supabase` · `Computer Vision` · `Research Engineering`
 
@@ -25,6 +25,115 @@
 > **Research first. Metrics second. Failure cases always.**
 
 I’m interested in the part of AI research that asks not only *“does it work?”* but also **where it fails, whether the evaluation is honest, and what evidence would actually falsify the claim.**
+
+### Independent research programmes
+
+I often start with a published paper, reproduce what I can, and follow the mathematical or engineering question that emerges. The programme notebooks, proof attempts, source records, and reproducibility packages are kept separately from public demos.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### RESONFORM
+
+**Mechanical networks, resonance and observability**
+
+From a published resonator baseline to mathematical questions about phase ambiguity and damping identification.
+
+<sub>P0–P12 sealed · two manuscript drafts for specialist review</sub>
+
+`Mechanical Systems` `Inverse Problems` `Graph Theory`
+
+</td>
+<td width="50%" valign="top">
+
+### ARACHNE
+
+**From vibration sensing to mathematical obstructions**
+
+An evolving research programme on inverse inference, spectral graph theory, extremal questions and reproducible proof exploration.
+
+`Graph Theory` `Inverse Problems` `Proofs`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### CRYSTALFORM
+
+**Reconstructing periodic structures**
+
+Studies how much correlation information is needed to distinguish periodic patterns, and what ambiguity remains.
+
+`Discrete Mathematics` `Reconstruction` `Crystallography`
+
+</td>
+<td width="50%" valign="top">
+
+### ALCHEMIA
+
+**Ice structures and combinatorial physics**
+
+Explores ice-rule configurations, graph representations and rigorous comparisons of structural entropy.
+
+`Statistical Mechanics` `Graph Theory` `Exact Computation`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### FLUXFORM
+
+**Identifiability in metabolic inference**
+
+Retrospective study of published flux measurements, model-constrained ambiguity and uncertainty.
+
+`Systems Biology` `Inverse Problems` `Uncertainty`
+
+</td>
+<td width="50%" valign="top">
+
+### PALEOWEB
+
+**Recovering ecological interaction networks**
+
+Studies missing plant–pollinator interactions, evidence-led candidate selection and fair retrospective evaluation.
+
+`Ecological Networks` `Graph Algorithms` `Evaluation`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### NUCLEOGENESIS
+
+**Nuclear data and exact mathematics**
+
+A retrospective evaluated-mass study that led to questions about integer lattices, sparse grids and tilings.
+
+`Scientific Data` `Combinatorics` `Exact Computation`
+
+</td>
+<td width="50%" valign="top">
+
+### GENESIS / FORCEFORM
+
+**Biomechanical inference**
+
+Research on motion-derived force estimation, physical identifiability and reproducible evaluation on archived datasets.
+
+`Biomechanics` `Scientific ML` `Uncertainty`
+
+</td>
+</tr>
+</table>
+
+<sub>These are independent, AI-assisted research programmes. Unpublished manuscripts and archives remain private; internal checks are not peer review, and mathematical claims are not experimental validation.</sub>
+
+### Public research & experiments
 
 <table>
 <tr>
@@ -109,6 +218,8 @@ Studies subject-specific baselines, LOSO evaluation, selective prediction, and w
 - Can uncertainty guarantees remain reliable for individual subjects?
 - How should retrieval systems behave when the “closest” context is still wrong?
 - Can AI systems expose limitations and provenance instead of pretending every output is equally trustworthy?
+- When is a measured signal fundamentally insufficient to identify a physical system?
+- Can a failed experiment lead to an exact mathematical question instead of a forced benchmark win?
 
 </details>
 
@@ -163,7 +274,7 @@ Word-level reading support for Korean, Japanese, Chinese and other languages thr
 </td>
 <td width="50%" valign="top">
 
-### Korean Video Lab
+### [Korean Video Lab](https://github.com/sushan5140/korean-video-lab)
 
 **Context-first Korean learning**
 
@@ -304,7 +415,7 @@ Some ideas become tools. Some become experiments. Some should probably have stay
 
 I’m **Susan**, an incoming undergraduate student from India preparing to study **Artificial Intelligence / Computer Science**.
 
-I’m especially interested in **how AI systems fail, how uncertainty should be communicated, how retrieval can go wrong, and how research ideas can be turned into usable systems**.
+I’m especially interested in **how AI systems fail, how information can be recovered from observations, and how mathematical and engineering ideas can be tested honestly**. My work spans scientific computing, inverse problems, trustworthy AI and usable software.
 
 I’m still early in my academic journey, so I care more about developing **good research habits** than presenting myself as an expert.
 
