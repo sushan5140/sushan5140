@@ -2,11 +2,11 @@
 
 # Susan
 
-### AI / Computer Science · Research Engineering · Full-Stack Systems
+### Computer Science · Research Engineering · Product Development
 
 **Scientific computing · applied mathematics · trustworthy AI · language technology · weirdly useful experiments**
 
-`Python` · `TypeScript` · `Next.js` · `Supabase` · `Computer Vision` · `Research Engineering`
+`Python` · `TypeScript` · `Next.js` · `Supabase` · `Scientific ML` · `Interaction Design`
 
 <br/>
 
@@ -226,23 +226,53 @@ Studies subject-specific baselines, LOSO evaluation, selective prediction, and w
 <br/>
 
 <details>
-<summary><b>⚙️ DEV MODE</b> — products, deployed systems, interfaces, shipping · <i>click to open</i></summary>
+<summary><b>⚙️ DEV MODE</b> — products, interfaces, systems, shipping · <i>click to open</i></summary>
 
 <br/>
 
 > **Ideas are cool. Shipping them is cooler.**
 
-This is where research leaves the notebook and has to survive auth, databases, interfaces, edge cases, deployment, and actual users.
+I build products around concrete problems: learning a language, finding an opportunity, remembering information or making an everyday workflow easier. Some are usable applications; others are explicit prototypes.
+
+### Selected products & builds
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
+### [PULSE Korea](https://github.com/sushan5140/Pulse-Korea)
+
+**Business education & opportunity intelligence**
+
+A Korea-first workspace for exploring universities, faculty, companies, markets and research opportunities. The public repository contains the interactive faculty-intelligence prototype.
+
+<sub>Product in development</sub>
+
+`Research Discovery` `Intelligence` `Interaction Design`
+
+</td>
+<td width="50%" valign="top">
+
+### [NURI Labs](https://github.com/sushan5140/Nuri-labs)
+
+**One home for independent learning products**
+
+An interactive discovery hub connecting Hallium, Haneul Video Lab, Haneul K-Drama Interactive and KMate.
+
+<sub>Public hub</sub>
+
+`EdTech` `Next.js` `Product Design`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
 ### [KMate](https://github.com/sushan5140/kmate)
 
-**GKS discovery + preparation platform**
+**GKS application intelligence & preparation**
 
-A full-stack system for applicant discovery, scholarship information, interview preparation, privacy-aware profiles, and community workflows.
+Route-aware university eligibility, official guideline context, readiness checks, interview preparation and privacy-aware applicant connections.
 
 `Next.js` `TypeScript` `Supabase`
 
@@ -251,16 +281,108 @@ A full-stack system for applicant discovery, scholarship information, interview 
 
 ### [Hallium](https://github.com/sushan5140/hallium)
 
-**Korean-learning companion**
+**Structured Korean learning**
 
-A language-learning product built around guided practice, conversational interaction, and a more human-feeling learning experience.
+Curriculum, daily practice, vocabulary, grammar, listening and opt-in study partners, with an independent learner-progress system.
+
+<sub>Also: <a href="https://github.com/sushan5140/Hallium-2">Hallium 2 redesign</a></sub>
 
 `Language Tech` `AI` `Full-stack`
 
 </td>
 </tr>
-
 <tr>
+<td width="50%" valign="top">
+
+### [Haneul Video Lab](https://github.com/sushan5140/korean-video-lab)
+
+**Learn Korean from real video**
+
+Synchronized captions, line-by-line replay, context, listening practice and vocabulary; an alternative to studying sentences in isolation.
+
+`Learning Tech` `Video` `Transcript UX`
+
+</td>
+<td width="50%" valign="top">
+
+### [Haneul K-Drama Interactive](https://github.com/sushan5140/haneul-kdrama-interactive)
+
+**Story-driven Korean learning**
+
+An interactive K-drama learning experience, maintained separately from Video Lab.
+
+`Language Tech` `Interactive Web` `Supabase`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [SP Boutique](https://github.com/sushan5140/sp-boutique)
+
+**Digital storefront & tailoring workflows**
+
+Website and customer experience for a local boutique, with a separate responsive booking and order-flow prototype.
+
+<sub><a href="https://github.com/sushan5140/SP-Boutique-Booking-Page">Booking prototype</a> · demo data, not server-side booking</sub>
+
+`E-commerce UX` `Responsive Web` `Local Business`
+
+</td>
+<td width="50%" valign="top">
+
+### [pons](https://github.com/sushan5140/pons-ai)
+
+**Give screenshots a useful memory**
+
+A screenshot-intelligence prototype exploring searchable information, linked entities, collections and action flows instead of passive image storage.
+
+<sub>Active prototype; some flows are illustrative</sub>
+
+`Vision` `Knowledge Graphs` `Next.js`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [Marathi Mate](https://github.com/sushan5140/Raghay)
+
+**Zero-to-conversational Marathi**
+
+A structured language-learning app with Devanagari, listening, speaking, reading and conversational practice.
+
+`Language Tech` `Next.js` `Speech`
+
+</td>
+<td width="50%" valign="top">
+
+### [fokat.](https://github.com/sushan5140/fokat)
+
+**English ↔ Korean conversation translation**
+
+A web-first translation research prototype with speech input, text-to-speech, provider selection and optional local history.
+
+<sub>Experimental translation engine</sub>
+
+`Translation` `Browser Speech` `Privacy`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [KEN-AI](https://github.com/sushan5140/KEN-AI)
+
+**A searchable school-information experience**
+
+A parent-dashboard concept exploring how homework, circulars, reminders, PDFs and school updates could live in one place.
+
+<sub>Product prototype</sub>
+
+`Next.js` `AI UX` `Motion Design`
+
+</td>
 <td width="50%" valign="top">
 
 ### [Manhua Lens](https://github.com/sushan5140/manhua-lens)
@@ -272,19 +394,36 @@ Word-level reading support for Korean, Japanese, Chinese and other languages thr
 `JavaScript` `Manifest V3` `NLP`
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
-### [Korean Video Lab](https://github.com/sushan5140/korean-video-lab)
+### [FORM / KOREA](https://github.com/sushan5140/form-korea)
 
-**Context-first Korean learning**
+**Architecture intelligence**
 
-Video-based listening and context practice with level-based content, guest flows, personalization, and creator/community features.
+An evidence-led exploration of Korean architecture education, design studios, projects, researchers and graduate pathways.
 
-`Learning Tech` `Video` `Supabase`
+<sub>Early feasibility stage</sub>
+
+`Architecture` `Data Provenance` `Discovery`
+
+</td>
+<td width="50%" valign="top">
+
+### [GKS University Data](https://github.com/sushan5140/gks-university-data)
+
+**Reusable scholarship eligibility data**
+
+Normalized university eligibility data, schema and selection-rule validation extracted from KMate for reuse in other applications.
+
+`Postgres` `TypeScript` `Data Engineering`
 
 </td>
 </tr>
 </table>
+
+### Tools I actually work with
 
 <div align="center">
 
@@ -292,6 +431,7 @@ Video-based listening and context practice with level-based content, guest flows
 <img src="https://img.shields.io/badge/TypeScript-111827?style=flat-square&logo=typescript&logoColor=white" />
 <img src="https://img.shields.io/badge/Next.js-111827?style=flat-square&logo=nextdotjs&logoColor=white" />
 <img src="https://img.shields.io/badge/Supabase-111827?style=flat-square&logo=supabase&logoColor=white" />
+<img src="https://img.shields.io/badge/Vercel-111827?style=flat-square&logo=vercel&logoColor=white" />
 <img src="https://img.shields.io/badge/OpenCV-111827?style=flat-square&logo=opencv&logoColor=white" />
 <img src="https://img.shields.io/badge/scikit--learn-111827?style=flat-square&logo=scikitlearn&logoColor=white" />
 
@@ -308,7 +448,7 @@ Video-based listening and context practice with level-based content, guest flows
 
 > **It's 2 AM. The idea is ridiculous. The repo already exists.**
 
-A Minecraft sidekick with a memory. A club for doing the bare minimum. A way to remember who you met and why it mattered.
+A desktop pet. A Minecraft roommate. A guitar made of thin air. Things I build mostly because I want them to exist.
 
 **playful on the outside · intentionally built on the inside**
 
@@ -316,15 +456,41 @@ A Minecraft sidekick with a memory. A club for doing the bare minimum. A way to 
 <tr>
 <td width="50%" valign="top">
 
+### [Pochi](https://github.com/sushan5140/Pochi)
+
+**A tiny companion that lives on your desktop.**
+
+A little character that walks around your screen, reacts to activity and reminds you to take breaks.
+
+<sub>Windows preview available · early unsigned build</sub>
+
+`Desktop Companion` `Electron` `Animation`
+
+</td>
+<td width="50%" valign="top">
+
 ### [Milo](https://github.com/sushan5140/Milo)
 
 **An AI Minecraft companion that remembers your world.**
 
-Not just `/follow`. The idea is a second player who remembers bases, understands goals, and eventually gathers, crafts, and builds alongside you.
+Not just /follow. A second-player concept that remembers bases and goals, and is designed to eventually gather, craft and build alongside you.
 
-**current stage:** V0 scaffold · autonomous errands are next
+<sub>V0 scaffold; autonomous errands are a goal</sub>
 
 `Minecraft` `Mineflayer` `Agent Memory`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [Air Guitar CV](https://github.com/sushan5140/air-guitar-cv)
+
+**Play guitar without owning a guitar.**
+
+Use one hand to pick chords and the other to strum, via webcam hand tracking, calibration and audio feedback.
+
+`Computer Vision` `MediaPipe` `Audio`
 
 </td>
 <td width="50%" valign="top">
@@ -333,11 +499,11 @@ Not just `/follow`. The idea is a second player who remembers bases, understands
 
 **For when your brain has 2% battery and 37 tabs open.**
 
-Tiny distractions, low-effort comfort, the Regret Button, character-development lore, and quiet company. No motivational speeches required.
+Tiny distractions, low-effort comfort, the Regret Button and quiet company. No motivational speeches required.
 
-**vibe:** no fixing · just surviving
+<sub>vibe: no fixing · just surviving</sub>
 
-`Interactive Web` `Micro-interactions` `Personal Memory`
+`Interactive Web` `Micro-interactions` `Tiny Escapes`
 
 </td>
 </tr>
@@ -346,58 +512,60 @@ Tiny distractions, low-effort comfort, the Regret Button, character-development 
 
 ### [WhoDis](https://github.com/sushan5140/whodis)
 
-**“Wait, who was that—and why should I talk to them?”**
+**Wait, who was that—and why should I talk to them?**
 
-An opt-in event networking utility for remembering people, finding genuine overlap, planning a first conversation, and knowing when to follow up.
+An opt-in networking MVP for finding genuine overlap, planning a first conversation and remembering when to follow up.
 
-**superpower:** turning awkward introductions into context
+<sub>Demo directory and browser-local state</sub>
 
-`Networking` `Privacy-first` `Relationship Memory`
-
-</td>
-<td width="50%" valign="top">
-
-### [Chatopsy](https://github.com/sushan5140/Chatopsy)
-
-**Perform an autopsy on a conversation.**
-
-A playful conversation-analysis experiment with a forensic interface and deliberately dramatic personality.
-
-**status:** somehow works  
-**severity:** questionable
-
-`NLP` `Web` `Forensics-ish`
+`Networking` `Local-first` `Relationship Memory`
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### [Human CAPTCHA](https://github.com/sushan5140/Human-CAPTCHA)
 
 **You've been online too long. Prove you still exist.**
 
-Instead of proving you're not a bot, this tiny anti-doomscroll experiment asks you to prove you're still acting human.
+A tiny anti-doomscroll experience with reality checks and an extremely scientific Humanity Score™.
 
-**status:** alive  
-**NPC risk:** non-zero
+<sub>NPC risk: non-zero</sub>
 
 `Browser Experiment` `Vanilla JS` `Cursed Utility`
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
-### The unofficial 2 AM rule
+### [Mannu](https://github.com/sushan5140/Mannu)
 
-**If it keeps coming back to mind, build a tiny version.**
+**A gift unlock disguised as identity verification.**
 
-Some ideas become tools. Some become experiments. Some should probably have stayed in the notes app.
+A playful one-question-at-a-time game with a locally saved passport at the end. No backend or automatic uploads.
 
-`Curiosity` `Prototypes` `Why Not?`
+`Mini-game` `Local Storage` `Personal Lore`
+
+</td>
+<td width="50%" valign="top">
+
+### Chatopsy
+
+**Perform an autopsy on a conversation.**
+
+A playful conversation-analysis concept with a forensic interface and a deliberately dramatic personality.
+
+<sub>Experiment · archive link unavailable</sub>
+
+`NLP` `Web` `Forensics-ish`
 
 </td>
 </tr>
 </table>
+
+### The unofficial 2 AM rule
+
+If it keeps coming back to mind, build a tiny version. Some ideas become tools. Some become experiments. Some should probably have stayed in the notes app.
 
 <div align="center">
 
@@ -413,11 +581,11 @@ Some ideas become tools. Some become experiments. Some should probably have stay
 
 ## About
 
-I’m **Susan**, an incoming undergraduate student from India preparing to study **Artificial Intelligence / Computer Science**.
+I’m **Susan**, a student from India preparing to study **Computer Science**.
 
 I’m especially interested in **how AI systems fail, how information can be recovered from observations, and how mathematical and engineering ideas can be tested honestly**. My work spans scientific computing, inverse problems, trustworthy AI and usable software.
 
-I’m still early in my academic journey, so I care more about developing **good research habits** than presenting myself as an expert.
+I build with AI, but I care about what survives verification: reproducible research, honest evaluation, and software that behaves as intended. Still learning, still building.
 
 <div align="center">
 
