@@ -597,11 +597,13 @@ I build with AI, but I care about what survives verification: reproducible resea
 <!-- POCHI_PROFILE_START -->
 <div align="center">
 
-<img src="./assets/pochi-original.gif" alt="The original Pochi character from the Pochi desktop companion, cycling through authentic poses and expressions" width="700" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/pochi-study-night.gif" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pochi-study-day.gif" />
+  <img src="./assets/pochi-study-day.gif" alt="Pochi greets you, follows a butterfly, reads a little and naps by the window in her study." width="700" />
+</picture>
 
-<sub>Meet the real <a href="https://github.com/sushan5140/Pochi">Pochi</a> · Animated from the original character assets · Only displayed on this profile</sub>
-
-<br/><sub><a href="https://github.com/sushan5140/sushan5140/tree/main/pochi-extension">Let Pochi walk around this page</a> · Optional Chrome or Edge extension</sub>
+<sub><a href="https://github.com/sushan5140/Pochi">Meet Pochi</a> · <a href="https://github.com/sushan5140/sushan5140/tree/main/pochi-extension">Let her walk around this page</a> (optional Chrome or Edge extension)</sub>
 
 </div>
 <!-- POCHI_PROFILE_END -->
