@@ -336,33 +336,25 @@
       p.save();
       p.lineCap = "round";
       let phase = (PI * 2 * t) / duration;
-      // A wisp above the little mug, and a couple of warm glints.
+      // The painted mug rim and pendant lights, in the room's 900 × 320 coordinates.
+      const rim = night ? 109 : 107;
       for (let j = 0; j < 2; j++) {
-        let q = phase * 6 + j * PI;
+        const q = phase * 6 + j * PI;
         p.beginPath();
-        p.moveTo(208 + j * 8, 86);
+        p.moveTo(203 + j * 7, rim);
         p.bezierCurveTo(
-          196 + 8 * j + 5 * cos(q),
-          73,
-          224 + 6 * j,
-          73 + 4 * sin(q),
-          206 + 9 * j + 5 * sin(q),
-          54 + 6 * sin(q),
+          195 + 7 * j + 4 * cos(q), rim - 12,
+          215 + 5 * j, rim - 17 + 4 * sin(q),
+          201 + 8 * j + 5 * sin(q), rim - 32 + 5 * sin(q),
         );
-        p.lineWidth = 2.1;
-        p.strokeStyle = "rgba(255,251,237," + (0.23 + 0.12 * cos(q)) + ")";
+        p.lineWidth = 1.8;
+        p.strokeStyle = "rgba(255,253,238," + (0.38 + 0.14 * cos(q)) + ")";
         p.stroke();
       }
       if (night)
-        for (let [x, y] of [
-          [279, 79],
-          [553, 55],
-          [777, 31],
-          [218, 13],
-          [402, 8],
-        ]) {
-          let r = 11 + 7 * sin(phase * 5 + x);
-          light(p, x, y, r, "#ffdc8a4c");
+        for (const [x, y] of [[222,25], [270,79], [304,49], [370,35], [459,20], [544,79], [580,34]]) {
+          const r = 13 + 6 * sin(phase * 5 + x);
+          light(p, x, y, r, "#ffdc8a50");
         }
       if (s.sleep > 0.4) {
         for (let i = 0; i < 2; i++) {

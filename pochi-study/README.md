@@ -23,10 +23,10 @@ From this folder with Node.js 24, npm and Bash installed, run
 ~~~sh
 npm ci
 npm test
-KEEP_SET=1 npm run build
+npm run build
 ~~~
 
-The build uses the existing empty room renders and writes the two animations and two stills to the repository’s assets folder. Omit KEEP_SET to render the empty rooms again in Blender 4.3.2. Run the following commands from the repository root to rebuild the unpacked extension archive.
+The build separates the day and night views in [the illustrated study](study-panels.png) and exports the backgrounds to the extension. It then renders the two profile animations and the reduced-motion stills. Set KEEP_SET=1 to reuse the prepared backgrounds. The earlier Blender script remains available for the previous 3D room. Run the following commands from the repository root to rebuild the unpacked extension archive.
 
 ~~~sh
 (cd pochi-extension && zip -X -r ../assets/pochi-in-the-box.zip *.js *.json *.html README.md sprites)
