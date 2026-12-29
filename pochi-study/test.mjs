@@ -1,76 +1,87 @@
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { pose, world } from "./doll.mjs";
-import { routine, duration, fps, frames } from "./motion.mjs";
+import { createCanvas, loadImage } from "@napi-rs/canvas";
+import { createPochi, originals, routine, duration, frames, fps } from "./character.mjs";
 import sharp from "sharp";
 
-function transforms(t) {
-  pose(routine(t));
-  const all = [];
-  world.traverseVisible((o) => {
-    if (o.isMesh) all.push(...o.matrixWorld.elements);
-  });
-  return all;
-}
-test("the last pose returns to the first without a cut", () => {
-  const start = transforms(0),
-    end = transforms(duration);
-  assert.equal(start.length, end.length);
-  assert.ok(start.every((n, i) => Math.abs(end[i] - n) < 1e-6));
-});
-test("each sampled pose has finite joint coordinates, a visible book and both feet planted", () => {
-  const base = transforms(0);
-  assert.ok(base.length > 16 * 90);
-  for (let i = 0; i < frames; i++) {
-    const sampled = transforms(i / fps);
-    assert.ok(sampled.every(Number.isFinite));
-    const [left, right, book] = ["left foot", "right foot", "journal"].map((name) =>
-      world.getObjectByName(name),
-    );
-    for (const obj of [left, right]) {
-      const p = obj.matrixWorld.elements.slice(12, 15);
-      const init = obj.name === "left foot" ? -1 : 1;
-      assert.ok(Math.abs(p[0] - init * 47.33157) < 0.01);
-      assert.ok(Math.abs(p[1] - 17.6) < 0.5);
-    }
-    assert.ok(book.visible && book.matrixWorld.elements[14] > 68);
-  }
-});
-test("eyes register the butterfly before the head turns", () => {
-  const early = routine(6.6),
-    late = routine(7.55);
-  assert.ok(early.gazeX > 0.2 && early.yaw < 0.04 && late.yaw > 0.22);
-});
 for (const theme of ["day", "night"]) {
+  const night = theme === "night";
   test(
-    theme + " profile asset decodes with the expected loop, timing and aspect ratio",
+    theme + " uses the original source and keeps its neutral silhouette and colors",
     async () => {
-      const file = "pochi-" + theme + ".webp",
-        src = existsSync(file) ? file : "../assets/" + file;
-      const gif = sharp(src, { animated: true });
-      const m = await gif.metadata();
-      assert.equal(m.format, "webp");
-      assert.equal(m.width, 900);
-      assert.equal(m.pageHeight, 320);
-      assert.equal(m.loop, 0);
-      assert.equal(m.pages, frames);
-      assert.ok(m.delay.every((t) => t === 1000 / fps));
-      assert.equal(
-        m.delay.reduce((a, b) => a + b, 0),
-        1000 * duration,
+      const draw = await createPochi(night);
+      const src = await loadImage(fileURLToPath(new URL(originals[+night][0], import.meta.url)));
+      const canvas = createCanvas(1800, 640),
+        g = canvas.getContext("2d");
+      g.scale(2, 2);
+      const [x, y, size] = night ? [149, 419, 0.653] : [286, 850, 0.362];
+      g.drawImage(src, 450 - x * size, 294 - y * size, src.width * size, src.height * size);
+      const target = Buffer.from(canvas.data());
+      g.clearRect(0, 0, 900, 320);
+      draw(g, 0);
+      const actual = Buffer.from(canvas.data());
+      let overlap = 0,
+        union = 0,
+        abs = 0,
+        pixels = 0;
+      for (let i = 3; i < actual.length; i += 4) {
+        if (target[i] > 127 || actual[i] > 127) union++;
+        if (target[i] > 127 && actual[i] > 127) overlap++;
+        if (target[i] === 255 && actual[i] === 255) {
+          for (let k = 1; k <= 3; k++) {
+            pixels++;
+            abs += Math.abs(actual[i - k] - target[i - k]);
+          }
+        }
+      }
+      assert.ok(overlap / union > 0.97, "Silhouette overlap " + overlap / union);
+      assert.ok(abs / pixels < 4, "Mean channel difference " + abs / pixels);
+      console.log(
+        theme,
+        "silhouette overlap",
+        overlap / union,
+        "mean channel difference",
+        abs / pixels,
       );
-      const crop = (idx) =>
-        sharp(src, { page: idx })
-          .extract({ left: 305, top: 15, width: 290, height: 290 })
-          .greyscale()
-          .raw()
-          .toBuffer();
-      const reference = await crop(0);
-      const change = async (i) =>
-        (await crop(i)).reduce((s, b, j) => s + Math.abs(b - reference[j]), 0) / reference.length;
-      assert.ok((await change(25)) > 8);
-      assert.ok((await change(frames - 1)) < 4);
+      g.clearRect(0, 0, 900, 320);
+      draw(g, duration);
+      assert.ok(canvas.data().equals(actual), "Last pose does not join first");
     },
   );
+  test(theme + " performance stays bounded", () => {
+    for (let i = 0; i < frames; i++) {
+      const v = routine(i / fps, night);
+      assert.ok(Object.values(v).every(Number.isFinite));
+      assert.ok(v.blink >= 0 && v.blink <= 1);
+      if (night) assert.equal(v.jump, 0);
+    }
+    assert.ok(routine(6.61, night).focusX > 0.2 && routine(6.61, night).yaw < 0.04);
+  });
+  test(theme + " animation and loop timing", async () => {
+    const file = "pochi-original-" + theme + ".webp",
+      src = existsSync(file) ? file : "../assets/" + file;
+    const m = await sharp(src, { animated: true }).metadata();
+    assert.equal(m.format, "webp");
+    assert.equal(m.width, 900);
+    assert.equal(m.pageHeight, 320);
+    assert.equal(m.loop, 0);
+    assert.ok(m.pages >= 0.95 * frames);
+    assert.equal(
+      m.delay.reduce((a, b) => a + b, 0),
+      1000 * duration,
+    );
+    const crop = (idx) =>
+      sharp(src, { page: idx })
+        .extract({ left: 340, top: 15, width: 220, height: 290 })
+        .greyscale()
+        .raw()
+        .toBuffer();
+    const reference = await crop(0);
+    const change = async (i) =>
+      (await crop(i)).reduce((s, b, j) => s + Math.abs(b - reference[j]), 0) / reference.length;
+    assert.ok((await change(night ? 270 : 23)) > 5);
+    assert.ok((await change(m.pages - 1)) < 4);
+  });
 }

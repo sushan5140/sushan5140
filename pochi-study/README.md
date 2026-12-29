@@ -1,18 +1,17 @@
-# Pochi's little study
+# Pochi's study
 
-Pochi waves hello, reads a few lines, tracks a butterfly with her eyes, then nods off. The scene loops every 16 seconds. The profile shows the [day](../assets/pochi-day.webp) or [night](../assets/pochi-night.webp) version according to the reader's color scheme. The animation plays inside the README with no script or extension.
+[Day · standing](../assets/pochi-original-day.webp) · [Night · pillow](../assets/pochi-original-night.webp)
 
-## How the puppet works
+The two profile animations use Pochi's original drawings. Their source hashes are pinned in [character.mjs](character.mjs).
 
-- `doll.mjs` builds Pochi in Three.js from curved surfaces, swept locks, stitched seams and joint groups. The character needs no imported mesh, photographs or sprite sheets.
-- `motion.mjs` sets the timing. The eyes lead the head, the book tilts when a hand leaves it, and the bow lags behind. The feet stay anchored.
-- `mesh.mjs` streams the shared geometry and pose transforms to `render.cpp`. This local CPU renderer handles depth, lighting, cloth fibers, shadows and glass highlights. The renderer reads the internal mesh stream from this project.
-- `study.py` constructs and lights the miniature set in Blender. Both themes use the same camera.
-- `studio.mjs` adds the contact shadows, butterfly, steam and other details. `encode.cjs` exports each 900 × 320 WebP at 20 frames per second.
+- [front.png](front.png) is the unmodified [desktop front view](https://github.com/sushan5140/Pochi/blob/fa0bbf8c8676580e3afbbd0c30688a5180827bbf/assets/turnaround/front.png).
+- The [pillow pose](../pochi-extension/sprites/sleeping_pillow.png) comes directly from the profile extension. It matches the [desktop pillow drawing](https://github.com/sushan5140/Pochi/blob/fa0bbf8c8676580e3afbbd0c30688a5180827bbf/assets/poses/sleeping_pillow.png).
+
+The portrait sheets supply Pochi's face, silhouette and clothes. Three.js sets the pivots for head, sprout and sleeves. Canvas draws the inked layers from the source each frame, backs the white gaps in the night sprite's eyes, and adds eyelids and small movements. The daytime hop and nighttime pillow squeeze each have a separate motion track. Blender renders the empty room in two lighting conditions. The profile displays a 16-second animated WebP that follows the reader's color scheme.
 
 ## Rebuild
 
-The build uses Bash, Node.js 24, npm, a C++17 compiler and Blender 4.3.2 on little-endian Linux. Allow about 1 GB of working disk space. From this directory run
+From this directory with Node.js 24, npm, Bash and Blender 4.3.2 available, run
 
 ```sh
 npm ci
@@ -20,6 +19,6 @@ npm test
 npm run build
 ```
 
-Tests use the published images when local exports are absent. The build checks the newly rendered images. Set `JOBS=2` to use two character render workers. For a character-only revision, set `KEEP_SET=1` to reuse the two previously rendered set PNGs.
+The build renders both sets locally. With existing day.png and night.png, run `KEEP_SET=1 npm run build` to update the animation alone. The local exports stay in this folder until you copy them to the repository's assets directory. Tests check the source hashes, opening silhouette and color agreement, pose limits, loop continuity and animation timing. With no local exports they check the committed WebPs.
 
-Review both local WebPs before copying them to the profile's assets directory. The build leaves the live files alone. The earlier study GIFs and desktop companion are independent of these exports.
+The [previous plush experiment](https://github.com/sushan5140/sushan5140/tree/3e377cbc2f4cc2dc1dd50128a9e0a0d2a546ceae/pochi-study) is available in the project history.

@@ -1,7 +1,7 @@
 {
   "name": "pochi-study",
   "version": "1.0.0",
-  "description": "Procedural plush and miniature set for the GitHub profile.",
+  "description": "Original Pochi artwork and miniature set for the GitHub profile.",
   "private": true,
   "scripts": {
     "build": "bash build.sh",

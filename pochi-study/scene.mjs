@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { fps, frames, duration } from "./motion.mjs";
+import { writeFileSync } from "node:fs";
+import { fps, frames, duration, createPochi } from "./character.mjs";
+import sharp from "sharp";
 import { CatmullRomCurve3, Vector3 } from "three";
 const require = createRequire(import.meta.url);
 const { createCanvas, loadImage } = require("@napi-rs/canvas");
@@ -42,25 +43,20 @@ g.beginPath();
 g.roundRect(0, 0, 900, 320, 21);
 g.clip();
 g.drawImage(await loadImage(theme + ".png"), 0, 0, 900, 320);
-pool(465, 276, 190, 31, 0.27);
-pool(454, 282, 132, 20, 0.49);
-pool(449, 288, 84, 9, 0.5);
-for (let x of [405, 495]) {
-  pool(x, 293, 44, 10, 0.43);
-  pool(x, 295, 28, 5, 0.56);
+if (night) {
+  pool(460, 281, 135, 24, 0.36);
+  pool(445, 285, 88, 14, 0.48);
+  pool(434, 292, 30, 6, 0.44);
+} else {
+  pool(463, 290, 104, 14, 0.38);
+  for (let x of [434, 466]) pool(x, 293, 28, 5, 0.53);
 }
-pool(385, 276, 42, 9, 0.33);
+const draw = await createPochi(night);
 const stage = createCanvas(1800, 640),
   p = stage.getContext("2d");
 p.scale(2, 2);
 const frame = createCanvas(900, 320),
   out = frame.getContext("2d");
-const actor = createCanvas(704, 640),
-  a = actor.getContext("2d");
-const gradient = a.createLinearGradient(146, 145, 552, 500);
-gradient.addColorStop(0, "#ffbb5524");
-gradient.addColorStop(0.48, "#c6837b05");
-gradient.addColorStop(1, "#6459c033");
 const flight = new CatmullRomCurve3(
   [
     [734, 114, 0.19],
@@ -126,7 +122,7 @@ function heart(t) {
   let u = (t - 1.01) / 1.28;
   if (u <= 0 || u >= 1) return;
   p.save();
-  p.translate(571 + 5 * sin(u * 5), 142 - u * 52);
+  p.translate(554 + 5 * sin(u * 5), 127 - u * 52);
   let k = min(1, 5 * u, 4 * (1 - u)) * (0.85 + 0.15 * cos(11 * u));
   p.scale(k, k);
   p.rotate(0.21);
@@ -178,7 +174,7 @@ function ambiance(t) {
       let r = 11 + 7 * sin(phase * 5 + x);
       light(p, x, y, r, "#ffdc8a4c");
     }
-  if (t > 12.8 && t < 15.04) {
+  if (night && t > 12.8 && t < 15.04) {
     for (let i = 0; i < 2; i++) {
       let u = (t - 12.8 - 0.51 * i) / 1.62;
       if (u <= 0 || u >= 1) continue;
@@ -201,33 +197,33 @@ function ambiance(t) {
   }
   p.restore();
 }
-mkdirSync(theme, { recursive: true });
-async function paint(i) {
+
+function paint(i) {
   let t = i / fps;
   p.clearRect(0, 0, 900, 320);
   p.drawImage(base, 0, 0, 900, 320);
   ambiance(t);
-  a.clearRect(0, 0, 704, 640);
-  a.drawImage(await loadImage("actors/" + i + ".png"), 0, 0);
-  if (night) {
-    a.save();
-    a.globalCompositeOperation = "source-atop";
-    a.fillStyle = gradient;
-    a.fillRect(0, 0, 704, 640);
-    a.fillStyle = "#1e10300c";
-    a.fillRect(0, 0, 704, 640);
-    a.restore();
-  }
-  p.drawImage(actor, 274, 0, 352, 320);
+  draw(p, t);
   butterfly(t);
-  heart(t);
+  if (!night) heart(t);
   out.clearRect(0, 0, 900, 320);
   out.drawImage(stage, 0, 0, 900, 320);
-  writeFileSync(
-    theme + "/frame" + String(i).padStart(4, "0") + ".png",
-    frame.toBuffer("image/png"),
-  );
+
+  return frame.data();
 }
-let subset = process.argv.slice(3);
-for (let i of subset.length ? subset.map(Number) : Array.from({ length: frames }, (_, i) => i))
-  await paint(i);
+
+const raw = { width: 900, height: 320 * frames, pageHeight: 320, channels: 4 };
+const pixels = Buffer.allocUnsafe(900 * 320 * frames * 4);
+for (let i = 0; i < frames; i++) paint(i).copy(pixels, 900 * 320 * i * 4);
+const webp = await sharp(pixels, { raw })
+  .webp({
+    quality: 87,
+    loop: 0,
+    delay: Array(frames).fill(1000 / fps),
+    minSize: true,
+    smartSubsample: true,
+    effort: 4,
+  })
+  .toBuffer();
+writeFileSync("pochi-original-" + theme + ".webp", webp);
+console.log(theme, webp.length);
