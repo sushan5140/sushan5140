@@ -1,0 +1,18 @@
+{
+  "name": "pochi-study",
+  "version": "1.0.0",
+  "description": "Procedural plush and miniature set for the GitHub profile.",
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh",
+    "test": "node --test test.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.6",
+    "three": "0.180.0"
+  }
+}

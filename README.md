@@ -598,9 +598,9 @@ I build with AI, but I care about what survives verification: reproducible resea
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/pochi-study-night.gif" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pochi-study-day.gif" />
-  <img src="./assets/pochi-study-day.gif" alt="Pochi greets you, follows a butterfly, reads a little and naps by the window in her study." width="700" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/pochi-night.webp" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pochi-day.webp" />
+  <img src="./assets/pochi-day.webp" alt="Pochi, a little plush with a green bow, waves hello, reads her book, watches a butterfly and dozes off." width="700" />
 </picture>
 
 <sub><a href="https://github.com/sushan5140/Pochi">Meet Pochi</a> · <a href="https://github.com/sushan5140/sushan5140/tree/main/pochi-extension">Let her walk around this page</a> (optional Chrome or Edge extension)</sub>
