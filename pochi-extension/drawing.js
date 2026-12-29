@@ -260,7 +260,7 @@
       g.save();
       g.translate(x, y);
       g.scale(w, h);
-      let rgb = night ? "36,13,24" : "69,30,15",
+      let rgb = night ? "6,10,31" : "26,34,59",
         grad = g.createRadialGradient(0, 0, 0, 0, 0, 1);
       for (let i = 0; i <= 16; i++) {
         const t = i / 16;
@@ -336,26 +336,61 @@
       p.save();
       p.lineCap = "round";
       let phase = (PI * 2 * t) / duration;
-      // The painted mug rim and pendant lights, in the room's 900 × 320 coordinates.
-      const rim = night ? 109 : 107;
+      // Steam curls from the two slightly different cup positions.
+      const cup = night ? 100 : 94;
       for (let j = 0; j < 2; j++) {
         const q = phase * 6 + j * PI;
         p.beginPath();
-        p.moveTo(203 + j * 7, rim);
+        p.moveTo(cup + j * 3 - 2, 175);
         p.bezierCurveTo(
-          195 + 7 * j + 4 * cos(q), rim - 12,
-          215 + 5 * j, rim - 17 + 4 * sin(q),
-          201 + 8 * j + 5 * sin(q), rim - 32 + 5 * sin(q),
+          cup + 6 * cos(q), 163, cup - 8 * cos(q), 158 + 4 * sin(q),
+          cup + 6 * sin(q), 143 + 5 * sin(q),
         );
-        p.lineWidth = 1.8;
-        p.strokeStyle = "rgba(255,253,238," + (0.38 + 0.14 * cos(q)) + ")";
+        p.lineWidth = 1.3;
+        p.strokeStyle = "rgba(244,248,255," + (0.17 + 0.09 * cos(q)) + ")";
         p.stroke();
       }
-      if (night)
-        for (const [x, y] of [[222,25], [270,79], [304,49], [370,35], [459,20], [544,79], [580,34]]) {
-          const r = 13 + 6 * sin(phase * 5 + x);
-          light(p, x, y, r, "#ffdc8a50");
-        }
+      if (night) {
+        light(p, 767, 147, 66 + 3 * sin(phase * 3), "#ffb7531d");
+        light(p, 580, 34, 30, "#aedbff20");
+      }
+
+      // Falling blossoms behind the window. Each turns on two axes and
+      // fades before crossing the sill, so the 24-second cut can loop.
+      p.save();
+      p.beginPath();
+      p.rect(287, 19, 61, 61);
+      p.rect(287, 90, 61, 47);
+      p.rect(368, 19, 249, 118);
+      p.clip();
+      for (let i = 0; i < 12; i++) {
+        const u = ((t * (2 + i % 3)) / duration + i * 0.618) % 1;
+        const f = 2 * PI * u, z = 1.45 + (i % 4) * 0.57;
+        const x = 287 + (i * 81) % 208 + 111 * u + 17 * sin(f * 2 + i);
+        p.save();
+        p.translate(x, 17 + 120 * u + 7 * sin(f * 3 + i));
+        p.rotate(i + f + 0.9 * sin(f * 3));
+        p.scale(z, z * (0.16 + 0.66 * cos(f * 3 + i)));
+        p.globalAlpha = min(1, u * 6, (1 - u) * 6) * (night ? 0.59 : 0.86);
+        p.fillStyle = night ? "#f5dfff" : "#ffb3ca";
+        p.beginPath();
+        p.moveTo(-1.3, 0);
+        p.bezierCurveTo(-0.5, -0.8, 1.2, -1.1, 1, -0.1);
+        p.bezierCurveTo(1.4, 0.8, 0.1, 0.9, -1.3, 0);
+        p.fill();
+        p.restore();
+      }
+      p.restore();
+
+      // Suspended specks catch sunlight or lamplight in front of the furniture.
+      for (let i = 0; i < 14; i++) {
+        const q = phase * (1 + i % 3) + 7.3 * i;
+        const x = 42 + (i * 223) % 810 + 15 * sin(q);
+        const y = 35 + (i * 137) % 229 + 17 * cos(i + phase * 2);
+        p.globalAlpha = (night ? 0.33 : 0.56) * (0.55 + 0.45 * sin(q + i));
+        dot(p, x, y, 0.6 + i % 3 * 0.38, 0.82, night ? "#ffe7ad" : "#fffef9");
+      }
+      p.globalAlpha = 1;
       if (s.sleep > 0.4) {
         for (let i = 0; i < 2; i++) {
           let u = ((t + 4 - 0.61 * i) % 2.0) / 1.62;
@@ -366,7 +401,7 @@
           p.globalAlpha = sin(u * PI) * s.sleep;
           p.scale(0.48 + u * 0.65, 0.48 + u * 0.65);
           p.lineWidth = 3.6;
-          p.strokeStyle = night ? "#fff1cc" : "#704429";
+          p.strokeStyle = night ? "#fff1cc" : "#344769";
           p.lineJoin = "round";
           p.beginPath();
           p.moveTo(-7, -8);
@@ -401,6 +436,76 @@
       }
       p.restore();
     }
+    // Project the current silhouette away from the window onto the rug.
+    // A low-resolution shadow buffer softens the penumbra, while the
+    // full-resolution character pass keeps the original ink and colours.
+    const body = createCanvas(480, 640);
+    const ink = body.getContext("2d");
+    const shade = createCanvas(120, 160);
+    const mask = shade.getContext("2d");
+    const edge = createCanvas(480, 640);
+    const rim = edge.getContext("2d");
+    function cast(p, s, night) {
+      ink.save();
+      ink.clearRect(0, 0, 480, 640);
+      ink.scale(2, 2);
+      ink.translate(120 - s.x, 300 - s.y);
+      figure(ink, s);
+      ink.restore();
+
+      // Keep light separate from the sprite rig. The window backlights
+      // her hair, and the paper lamp warms the nearer edge at night.
+      const nearLamp = max(0, 1 - Math.abs(s.x - 767) / 440);
+      const offset = night ? (767 - s.x) / 95 : (510 - s.x) / 115;
+      rim.save();
+      rim.clearRect(0, 0, 480, 640);
+      rim.drawImage(body, 0, 0);
+      rim.globalCompositeOperation = "destination-out";
+      rim.drawImage(body, -offset, night ? 4 : 5);
+      rim.globalCompositeOperation = "source-in";
+      const glow = rim.createLinearGradient(0, 110, 0, 560);
+      glow.addColorStop(0, night ? "#c1ddffa3" : "#fff4c6ad");
+      glow.addColorStop(1, night ? "#ffc98257" : "#fff1d33d");
+      rim.fillStyle = glow;
+      rim.fillRect(0, 0, 480, 640);
+      rim.restore();
+      ink.save();
+      ink.globalCompositeOperation = "source-atop";
+      const tint = ink.createLinearGradient(0, 100, 0, 580);
+      tint.addColorStop(0, night ? "#4161a61a" : "#ffebbc0b");
+      tint.addColorStop(1, night ? "#0a214c41" : "#2e487418");
+      ink.fillStyle = tint;
+      ink.fillRect(0, 0, 480, 640);
+      if (night) light(ink, s.x < 767 ? 413 : 67, 302, 340, "#ffb04b" +
+        Math.round(nearLamp * 45).toString(16).padStart(2, "0"));
+      ink.drawImage(edge, 0, 0);
+      ink.restore();
+      mask.save();
+      mask.clearRect(0, 0, 120, 160);
+      mask.drawImage(body, 0, 0, 120, 160);
+      mask.scale(0.5, 0.5);
+      mask.translate(120 - s.x, 300 - s.y);
+      mask.globalCompositeOperation = "source-in";
+      const fade = mask.createLinearGradient(0, s.y, 0, s.y - 260);
+      fade.addColorStop(0, "#1018339c");
+      fade.addColorStop(0.55, "#10183352");
+      fade.addColorStop(1, "#10183312");
+      mask.fillStyle = fade;
+      mask.fillRect(s.x - 120, s.y - 300, 240, 320);
+      mask.restore();
+      p.save();
+      p.translate(s.x, s.y);
+      p.transform(1, 0, night ? 0.31 : 0.45, -0.155, 0, 0);
+      p.globalAlpha = night ? 0.59 : 0.84;
+      for (let i = -1; i <= 1; i++) {
+        p.save();
+        p.globalAlpha /= 3;
+        p.drawImage(shade, -120 + i * 2, -300 + i * 4, 240, 320);
+        p.restore();
+      }
+      p.restore();
+    }
+
     function render(p, s, night) {
       p.save();
       p.clearRect(0, 0, 900, 320);
@@ -409,6 +514,7 @@
       p.clip();
       p.drawImage(images[night ? "night.webp" : "day.webp"], 0, 0, 900, 320);
       ambiance(p, night, s);
+      cast(p, s, night);
       const seated = s.pose === "sit";
       pool(
         p,
@@ -422,7 +528,7 @@
       if (seated) pool(p, night, s.x, s.y - 6, 72, 11, 0.46);
       else if (s.pose === "walk") pool(p, night, s.x, s.y - 1, 55, 6, 0.42);
       else for (let dx of [-15, 15]) pool(p, night, s.x + dx, s.y - 1, 23, 5, 0.53);
-      figure(p, s);
+      p.drawImage(body, s.x - 120, s.y - 300, 240, 320);
       butterfly(p, s.t, s.butterfly);
       p.translate(s.x, s.y);
       if (s.x > 756) p.scale(-1, 1);

@@ -12,6 +12,8 @@ Move the pointer inside the room. Pochi looks up, follows a moving hand and turn
 
 ## The drawings
 
+The day and night views share a window, a sofa and a clear path across the rug. The renderer animates petals behind the window panes and steam above the tea. It projects a shadow from the current pose and applies light from the window and lamp in a separate pass. The original PNGs stay unchanged.
+
 The six original PNGs in [sprites](../pochi-extension/sprites/) have their SHA-256 digests pinned in [character.mjs](character.mjs). The [desktop artwork](https://github.com/sushan5140/Pochi/tree/fa0bbf8c8676580e3afbbd0c30688a5180827bbf/assets) supplies her front, three-quarter and pillow views and three walk frames.
 
 [Drawing](../pochi-extension/drawing.js) projects the head and sleeve pivots directly onto the canvas. The eyes, sprout and pillow move in their own layers. [Stride](../pochi-extension/stride.js) plants alternate feet with 108 room pixels per full cycle, moving the backpack and sleeves in time with her steps. [Pet](../pochi-extension/pet.js) contains the live state machine and the deterministic profile cut. [Player](../pochi-extension/player.js) manages visibility, input and scaling.
