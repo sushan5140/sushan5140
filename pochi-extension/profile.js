@@ -3,7 +3,8 @@
   const onProfile = () => location.origin === 'https://github.com' &&
     /^\/sushan5140\/?$/.test(location.pathname);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const defaults = {enabled: true, reminders: false};
+  const defaults = {enabled: true, roam: false, reminders: false};
+  let unwatch, mode;
   const preferences = {...defaults};
   const between = (low, high) => low + Math.random() * (high - low);
   const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
@@ -282,10 +283,23 @@
     }};
   }
 
-  function stop() { companion?.destroy(); companion = null; }
+  function stop() {
+    unwatch?.();
+    unwatch = null;
+    companion?.destroy();
+    companion = null;
+    mode = null;
+  }
   function sync() {
-    if (!loaded || suspended || !onProfile() || !preferences.enabled) stop();
-    else if (!companion) companion = createCompanion();
+    if (!loaded || suspended || !onProfile() || !preferences.enabled) return stop();
+    const tab = new URL(location.href).searchParams.get('tab');
+    const overview = !tab || tab === 'overview';
+    const next = (preferences.roam ? 'roam' : 'room') + (overview ? '-home' : '-tab');
+    if (mode === next) return;
+    stop();
+    mode = next;
+    if (overview) unwatch = globalThis.watchPochiStudy(preferences.roam);
+    if (preferences.roam) companion = createCompanion();
   }
   chrome.storage.onChanged.addListener((changes,area) => {
     if (area !== 'local') return;

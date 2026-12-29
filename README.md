@@ -597,13 +597,16 @@ I build with AI, but I care about what survives verification: reproducible resea
 <!-- POCHI_PROFILE_START -->
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/pochi-original-night.webp" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pochi-original-day.webp" />
-  <img src="./assets/pochi-original-day.webp" alt="Pochi in her little study, following a butterfly by day and dozing off with her leaf pillow at night." width="700" />
-</picture>
+<a href="https://pochi-study.susan5140s.chatgpt.site/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/pochi-room-night-still.webp" />
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/pochi-room-day-still.webp" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/pochi-room-night.webp" />
+    <img src="./assets/pochi-room-day.webp" alt="Pochi in her little study. She follows a butterfly, sits on the rug and naps with her leaf pillow. Open her room to pet her." width="700" />
+  </picture>
+</a>
 
-<sub><a href="https://github.com/sushan5140/Pochi">Meet Pochi</a> · <a href="https://github.com/sushan5140/sushan5140/tree/main/pochi-extension">Let her walk around this page</a> (optional Chrome or Edge extension)</sub>
+<sub><a href="https://pochi-study.susan5140s.chatgpt.site/">Pet Pochi in her room</a> · <a href="https://github.com/sushan5140/sushan5140/tree/main/pochi-extension">Enable cursor reactions on GitHub (Chrome or Edge)</a> · <a href="https://github.com/sushan5140/Pochi">Desktop companion</a></sub>
 
 </div>
 <!-- POCHI_PROFILE_END -->

@@ -1,24 +1,35 @@
-# Pochi's study
+# Pochi’s little study
 
-[Day · standing](../assets/pochi-original-day.webp) · [Night · pillow](../assets/pochi-original-night.webp)
+[Visit Pochi](https://pochi-study.susan5140s.chatgpt.site/) · [Daytime](../assets/pochi-room-day.webp) · [Nighttime](../assets/pochi-room-night.webp) · [Chrome and Edge](../pochi-extension/)
 
-The two profile animations use Pochi's original drawings. Their source hashes are pinned in [character.mjs](character.mjs).
+Move the pointer inside the room. Pochi looks up, follows a moving hand and turns if she walks under it. Stroke her head or tap her to say hello. Tap the rug to call her over. With the study focused, Space or Enter gives her a pat. When left alone she chooses destinations, pauses, sits with her pillow and takes a nap. The live room can switch lighting or pause.
 
-- [front.png](front.png) is the unmodified [desktop front view](https://github.com/sushan5140/Pochi/blob/fa0bbf8c8676580e3afbbd0c30688a5180827bbf/assets/turnaround/front.png).
-- The [pillow pose](../pochi-extension/sprites/sleeping_pillow.png) comes directly from the profile extension. It matches the [desktop pillow drawing](https://github.com/sushan5140/Pochi/blob/fa0bbf8c8676580e3afbbd0c30688a5180827bbf/assets/poses/sleeping_pillow.png).
+## What runs where
 
-The portrait sheets supply Pochi's face, silhouette and clothes. Three.js sets the pivots for head, sprout and sleeves. Canvas draws the inked layers from the source each frame, backs the white gaps in the night sprite's eyes, and adds eyelids and small movements. The daytime hop and nighttime pillow squeeze each have a separate motion track. Blender renders the empty room in two lighting conditions. The profile displays a 16-second animated WebP that follows the reader's color scheme.
+- GitHub renders a 24-second WebP at 20 frames per second in a 700-pixel-wide picture. Both color schemes show her whole routine. Reduced motion selects a still. The image links to the public interactive room.
+- The public room and the optional extension use the same canvas renderer and live controller. The extension places that canvas inside the profile box for its user. When loading fails the GitHub preview remains available. The older roaming companion is available in the extension settings.
+- The controller keeps its state in memory. It pauses out of view, supports pointer and touch input, and uses no analytics or external animation libraries.
+
+## The drawings
+
+The six original PNGs in [sprites](../pochi-extension/sprites/) have their SHA-256 digests pinned in [character.mjs](character.mjs). The [desktop artwork](https://github.com/sushan5140/Pochi/tree/fa0bbf8c8676580e3afbbd0c30688a5180827bbf/assets) supplies her front, three-quarter and pillow views and three walk frames.
+
+[Drawing](../pochi-extension/drawing.js) projects the head and sleeve pivots directly onto the canvas. The eyes, sprout and pillow move in their own layers. [Stride](../pochi-extension/stride.js) plants alternate feet with 108 room pixels per full cycle, moving the backpack and sleeves in time with her steps. [Pet](../pochi-extension/pet.js) contains the live state machine and the deterministic profile cut. [Player](../pochi-extension/player.js) manages visibility, input and scaling.
 
 ## Rebuild
 
-From this directory with Node.js 24, npm, Bash and Blender 4.3.2 available, run
+From this folder with Node.js 24, npm and Bash installed, run
 
-```sh
+~~~sh
 npm ci
 npm test
-npm run build
-```
+KEEP_SET=1 npm run build
+~~~
 
-The build renders both sets locally. With existing day.png and night.png, run `KEEP_SET=1 npm run build` to update the animation alone. The local exports stay in this folder until you copy them to the repository's assets directory. Tests check the source hashes, opening silhouette and color agreement, pose limits, loop continuity and animation timing. With no local exports they check the committed WebPs.
+The build uses the existing empty room renders and writes the two animations and two stills to the repository’s assets folder. Omit KEEP_SET to render the empty rooms again in Blender 4.3.2. Run the following commands from the repository root to rebuild the unpacked extension archive.
 
-The [previous plush experiment](https://github.com/sushan5140/sushan5140/tree/3e377cbc2f4cc2dc1dd50128a9e0a0d2a546ceae/pochi-study) is available in the project history.
+~~~sh
+(cd pochi-extension && zip -X -r ../assets/pochi-in-the-box.zip *.js *.json *.html README.md sprites)
+~~~
+
+The tests compare the original drawings with both neutral poses, check timing and movement, and simulate strokes, direction changes, naps and wake-ups. [The earlier standing and pillow version](https://github.com/sushan5140/sushan5140/tree/f6e1263e071534335da90b72b833203958c97f24/pochi-study) remains available.
