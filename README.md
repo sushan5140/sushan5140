@@ -60,13 +60,17 @@ An evolving research programme on inverse inference, spectral graph theory, extr
 <tr>
 <td width="50%" valign="top">
 
-### CRYSTALFORM
+### [CRYSTALFORM](https://github.com/sushan5140/CRYSTALFORM)
 
-**Reconstructing periodic structures**
+**Two recipes. One signal.**
 
-Studies how much correlation information is needed to distinguish periodic patterns, and what ambiguity remains.
+An exact rational Python toolkit and interactive explorer for ambiguity in small translated line patterns. Construct and replay witnesses for distinct synthetic mixtures that produce identical unblurred signals.
 
-`Discrete Mathematics` `Reconstruction` `Crystallography`
+[Try the Explorer](https://crystalform-explorer.vercel.app) · [v0.1.0](https://github.com/sushan5140/CRYSTALFORM/releases/tag/v0.1.0) · [DOI](https://doi.org/10.5281/zenodo.25838468)
+
+<sub>Public release · BSD-3-Clause · reproducible internal checks; not experimental validation.</sub>
+
+`Inverse Problems` `Exact Computation` `Scientific Computing`
 
 </td>
 <td width="50%" valign="top">
