@@ -10,6 +10,16 @@
 
 <br/>
 
+<!-- RESEARCH_CONNECTIONS_START -->
+### Research connections
+
+<a href="https://github.com/GIST-CSBL/G2PT/pull/1"><img src="./assets/csbl-g2pt-contribution-id.png" width="110" alt="GIST-CSBL G2PT #1 — merged open-source contribution" /></a>
+
+<sub>Click the badge to verify the merged contribution. <a href="https://github.com/idekerlab/G2PT/pull/46">Maintained repository port (co-authorship credit)</a>.</sub><br/>
+<sub>Personal contribution acknowledgment; GIST-CSBL is the historical repository identity, not an affiliation, institutional award or endorsement.</sub>
+
+<!-- RESEARCH_CONNECTIONS_END -->
+
 ### choose a mode
 
 <sub>▼ click any mode below to open its panel · click again to close</sub>
