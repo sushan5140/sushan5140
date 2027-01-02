@@ -462,25 +462,12 @@ Normalized university eligibility data, schema and selection-rule validation ext
 
 > **It's 2 AM. The idea is ridiculous. The repo already exists.**
 
-A desktop pet. A Minecraft roommate. A guitar made of thin air. Things I build mostly because I want them to exist.
+A Minecraft roommate. A guitar made of thin air. Things I build mostly because I want them to exist.
 
 **playful on the outside · intentionally built on the inside**
 
 <table>
 <tr>
-<td width="50%" valign="top">
-
-### [Pochi](https://github.com/sushan5140/Pochi)
-
-**A tiny companion that lives on your desktop.**
-
-A little character that walks around your screen, reacts to activity and reminds you to take breaks.
-
-<sub>Windows preview available · early unsigned build</sub>
-
-`Desktop Companion` `Electron` `Animation`
-
-</td>
 <td width="50%" valign="top">
 
 ### [Milo](https://github.com/sushan5140/Milo)
@@ -494,8 +481,6 @@ Not just /follow. A second-player concept that remembers bases and goals, and is
 `Minecraft` `Mineflayer` `Agent Memory`
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### [Air Guitar CV](https://github.com/sushan5140/air-guitar-cv)
@@ -507,6 +492,8 @@ Use one hand to pick chords and the other to strum, via webcam hand tracking, ca
 `Computer Vision` `MediaPipe` `Audio`
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### [Bare Minimum Club](https://github.com/sushan5140/Bare-minimum-club)
@@ -520,8 +507,6 @@ Tiny distractions, low-effort comfort, the Regret Button and quiet company. No m
 `Interactive Web` `Micro-interactions` `Tiny Escapes`
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### [WhoDis](https://github.com/sushan5140/whodis)
@@ -535,6 +520,8 @@ An opt-in networking MVP for finding genuine overlap, planning a first conversat
 `Networking` `Local-first` `Relationship Memory`
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### [Human CAPTCHA](https://github.com/sushan5140/Human-CAPTCHA)
@@ -548,8 +535,6 @@ A tiny anti-doomscroll experience with reality checks and an extremely scientifi
 `Browser Experiment` `Vanilla JS` `Cursed Utility`
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### [Mannu](https://github.com/sushan5140/Mannu)
@@ -561,7 +546,9 @@ A playful one-question-at-a-time game with a locally saved passport at the end. 
 `Mini-game` `Local Storage` `Personal Lore`
 
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td colspan="2" width="100%" valign="top">
 
 ### Chatopsy
 
@@ -606,21 +593,3 @@ I build with AI, but I care about what survives verification: reproducible resea
 **Curious enough to build · careful enough to question the result**
 
 </div>
-
-
-<!-- POCHI_PROFILE_START -->
-<div align="center">
-
-<a href="https://pochi-study.susan5140s.chatgpt.site/">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/pochi-room-night-still.webp" />
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/pochi-room-day-still.webp" />
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pochi-room-night.webp" />
-    <img src="./assets/pochi-room-day.webp" alt="Pochi in her little study. She follows a butterfly, sits on the rug and naps with her leaf pillow. Open her room to pet her." width="700" />
-  </picture>
-</a>
-
-<sub><a href="https://pochi-study.susan5140s.chatgpt.site/">Pet Pochi in her room</a> · <a href="https://github.com/sushan5140/sushan5140/tree/main/pochi-extension">Enable cursor reactions on GitHub (Chrome or Edge)</a> · <a href="https://github.com/sushan5140/Pochi">Desktop companion</a></sub>
-
-</div>
-<!-- POCHI_PROFILE_END -->
